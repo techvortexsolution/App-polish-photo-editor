@@ -1,0 +1,76 @@
+{
+  "project_info": {
+    "project_number": "325985390664",
+    "project_id": "polish-pro-9da1a",
+    "storage_bucket": "polish-pro-9da1a.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:325985390664:android:3e8dec3061e0a99d74c87d",
+        "android_client_info": {
+          "package_name": "com.namelox.photo.editor"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "325985390664-c3q7lmejd562j6fh9ham2a6nims22kd4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDYq2zC1PhBV-vobb-sQXygtHWKVyYySfg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "325985390664-c3q7lmejd562j6fh9ham2a6nims22kd4.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:325985390664:android:691d922ab5a1927274c87d",
+        "android_client_info": {
+          "package_name": "com.polish.photoeditor.pro"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "325985390664-bb3du3ri581e7mstvaiib33k4ku0pppu.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.polish.photoeditor.pro",
+            "certificate_hash": "fe63e901e9a64c41226d44453e6eb4b6188db72f"
+          }
+        },
+        {
+          "client_id": "325985390664-c3q7lmejd562j6fh9ham2a6nims22kd4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDYq2zC1PhBV-vobb-sQXygtHWKVyYySfg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "325985390664-c3q7lmejd562j6fh9ham2a6nims22kd4.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
