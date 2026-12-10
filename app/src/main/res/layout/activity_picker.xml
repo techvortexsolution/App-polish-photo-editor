@@ -1,93 +1,147 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
-    android:background="@color/BackgroundColor"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/home_bg">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
-        android:background="@color/transparent"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:elevation="0dp">
+        android:layout_height="62dp"
+        android:background="@color/home_bg"
+        android:contentInsetStart="0dp"
+        android:contentInsetStartWithNavigation="0dp"
+        android:elevation="0dp"
+        android:paddingHorizontal="14dp"
+        app:contentInsetStart="0dp">
+
+        <FrameLayout
+            android:id="@+id/btnPickerBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="start|center_vertical"
+            android:background="@drawable/bg_home_circle_btn"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_arrow_back"
+                app:tint="@color/white" />
+        </FrameLayout>
 
         <TextView
-            android:textSize="10sp"
-            android:textColor="@color/white"
-            android:ellipsize="middle"
-            android:gravity="center_vertical"
-            android:background="@drawable/background_card"
-            android:backgroundTint="@color/mainColor"
             android:id="@+id/selector_image_folder_button"
-            android:paddingTop="5dp"
-            android:paddingBottom="5dp"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:maxWidth="170dp"
-            android:text="@string/selector_folder_all"
-            android:singleLine="true"
-            android:drawablePadding="3dp"
-            android:paddingStart="12dp"
+            android:layout_height="36dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/bg_home_pill_inactive"
+            android:drawablePadding="6dp"
+            android:ellipsize="middle"
+            android:fontFamily="@font/font"
+            android:gravity="center_vertical"
+            android:maxWidth="175dp"
+            android:paddingStart="14dp"
             android:paddingEnd="12dp"
-            android:layout_marginStart="5dp"
+            android:singleLine="true"
+            android:text="@string/selector_folder_all"
+            android:textColor="@color/white"
+            android:textSize="13sp"
+            android:textStyle="bold"
             app:drawableEndCompat="@drawable/ic_arrow" />
 
         <TextView
-            android:textSize="12sp"
-            android:textStyle="bold"
-            android:textColor="@color/black"
-            android:gravity="center"
             android:id="@+id/tvDone"
-            android:layout_gravity="end"
-            android:layout_marginEnd="12dp"
-            android:background="@drawable/background_card"
             android:layout_width="wrap_content"
-            android:layout_height="30dp"
+            android:layout_height="36dp"
+            android:layout_gravity="end|center_vertical"
+            android:background="@drawable/bg_home_pill_active"
+            android:fontFamily="@font/font"
+            android:gravity="center"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
             android:text="@string/selector_action_done"
-            android:paddingStart="15dp"
-            android:paddingEnd="15dp"/>
+            android:textColor="@color/white"
+            android:textSize="12.5sp"
+            android:textStyle="bold" />
 
     </androidx.appcompat.widget.Toolbar>
+
+    <LinearLayout
+        android:id="@+id/layoutPickerSubbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/toolbar"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="10dp">
+
+        <ImageView
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:src="@drawable/ic_sparkle"
+            app:tint="@color/home_accent_coral" />
+
+        <TextView
+            android:id="@+id/textPickerHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="7dp"
+            android:fontFamily="@font/font"
+            android:text="@string/picker_hint_single"
+            android:textColor="@color/home_text_secondary"
+            android:textSize="12sp" />
+    </LinearLayout>
 
     <FrameLayout
         android:id="@+id/selector_content"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@+id/toolbar">
+        android:layout_below="@id/layoutPickerSubbar">
 
-        <RelativeLayout
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/image_recycerview"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/image_recycerview"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-                app:reverseLayout="false"
-                app:spanCount="3"/>
-
-        </RelativeLayout>
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:layoutAnimation="@anim/home_layout_animation_grid"
+            android:overScrollMode="never"
+            android:paddingHorizontal="10dp"
+            android:paddingBottom="18dp"
+            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+            app:reverseLayout="false"
+            app:spanCount="3" />
 
     </FrameLayout>
 
     <RelativeLayout
-        android:orientation="vertical"
         android:id="@+id/rlFolder"
-        android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@+id/toolbar">
+        android:layout_below="@id/toolbar"
+        android:background="#F20B0C10"
+        android:clickable="true"
+        android:focusable="true"
+        android:orientation="vertical"
+        android:paddingTop="8dp"
+        android:visibility="gone">
 
         <androidx.recyclerview.widget.RecyclerView
-            android:layout_gravity="center_horizontal"
-            android:orientation="vertical"
             android:id="@+id/rvFolder"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:nestedScrollingEnabled="false"/>
+            android:layout_gravity="center_horizontal"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="true"
+            android:orientation="vertical"
+            android:overScrollMode="never"
+            android:paddingHorizontal="14dp"
+            android:paddingBottom="24dp" />
 
     </RelativeLayout>
 

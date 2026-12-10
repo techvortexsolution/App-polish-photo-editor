@@ -47,15 +47,6 @@ import androidx.viewpager.widget.ViewPager;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.transition.Transition;
-import com.google.android.gms.ads.AdError;
-import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.AdView;
-import com.google.android.gms.ads.FullScreenContentCallback;
-import com.google.android.gms.ads.LoadAdError;
-import com.google.android.gms.ads.MobileAds;
-import com.google.android.gms.ads.initialization.OnInitializationCompleteListener;
-import com.google.android.gms.ads.interstitial.InterstitialAd;
-import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
 import com.hold1.keyboardheightprovider.KeyboardHeightProvider;
 import com.namelox.photo.editor.R;
 import com.namelox.photo.editor.adapters.AdjustAdapter;
@@ -123,6 +114,7 @@ import com.namelox.photo.editor.sticker.Sticker;
 import com.namelox.photo.editor.utils.BitmapTransfer;
 import com.namelox.photo.editor.utils.DegreeSeekBar;
 import com.namelox.photo.editor.utils.FilterUtils;
+import com.namelox.photo.editor.utils.HomeAnimUtils;
 import com.namelox.photo.editor.utils.SaveFileUtils;
 import com.namelox.photo.editor.utils.SystemUtil;
 
@@ -154,8 +146,10 @@ public class PolishEditorActivity extends PolishBaseActivity implements OnPolish
         BrushMagicListener, HSlFragment.OnFilterSavePhoto {
 
     private static final String TAG = "PolishEditorActivity";
+    public static final String EXTRA_INITIAL_MODULE = "EXTRA_INITIAL_MODULE";
     // Tools
     public Module moduleToolsId = Module.NONE;
+    private Module pendingInitialModule = null;
     // Keyboard
     private KeyboardHeightProvider keyboardProvider;
     private Animation slideUpAnimation, slideDownAnimation;
@@ -331,9 +325,6 @@ public class PolishEditorActivity extends PolishBaseActivity implements OnPolish
     private TextView text_view_hue;
     private TextView text_view_burn;
 
-    private AdView adView;
-    private AdRequest adRequest;
-    private InterstitialAd mInterstitialAd;
     private General generalModel;
 
     public void onCreate(Bundle bundle) {
@@ -353,13 +344,6 @@ public class PolishEditorActivity extends PolishBaseActivity implements OnPolish
         onClickListener();
         setView();
         setBottomToolbar(false);
-         //init Ads
-            MobileAds.initialize(PolishEditorActivity.this, (OnInitializationCompleteListener) initializationStatus -> {
-            });
-            initInterstitialAd();
-            adView = findViewById(R.id.adView);
-            adRequest = new AdRequest.Builder().build();
-            adView.loadAd(adRequest);
 
     }
 
@@ -662,6 +646,15 @@ public class PolishEditorActivity extends PolishBaseActivity implements OnPolish
 
 
         Bundle extras = getIntent().getExtras();
+        if (extras != null) {
+            String initialModuleName = extras.getString(EXTRA_INITIAL_MODULE);
+            if (initialModuleName != null) {
+                try {
+                    this.pendingInitialModule = Module.valueOf(initialModuleName);
+                } catch (IllegalArgumentException ignored) {
+                }
+            }
+        }
         if (extras != null && extras.getString(PolishHomeActivity.KEY_DATA_RESULT) != null) {
             Glide.with(this)
                     .asBitmap()
@@ -676,7 +669,7 @@ public class PolishEditorActivity extends PolishBaseActivity implements OnPolish
                         public void onLoadCleared(@Nullable Drawable placeholder) {
                         }
                     });
-        } else if (extras != null && extras.getString("done").equals("done")){
+        } else if (extras != null && "done".equals(extras.getString("done"))) {
             if (Constants.iBitmap != null){
                 new loadBitmap().execute(Constants.iBitmap);
             }
@@ -705,36 +698,13 @@ public class PolishEditorActivity extends PolishBaseActivity implements OnPolish
     }
 
     private void onClickListener() {
-        this.textViewSaveEditing.setOnClickListener(view -> {
-            if (mInterstitialAd != null) {
-                mInterstitialAd.show(Objects.requireNonNull(PolishEditorActivity.this));
-                mInterstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
-                    @Override
-                    public void onAdDismissedFullScreenContent() {
-                        // Called when fullscreen content is dismissed.
-                        SaveView();
-                    }
-
-                    @Override
-                    public void onAdFailedToShowFullScreenContent(AdError adError) {
-                        // Called when fullscreen content failed to show.
-                        SaveView();
-                    }
-
-                    @Override
-                    public void onAdShowedFullScreenContent() {
-                        // Called when fullscreen content is shown.
-                        // Make sure to set your reference to null so you don't
-                        // show it a second time.
-                        mInterstitialAd = null;
-                    }
-
-                });
-            } else {
-                SaveView();
-                    initInterstitialAd();
-            }
-        });
+        this.textViewSaveEditing.setOnClickListener(view -> SaveView());
+        HomeAnimUtils.attachSpringTouch(this.textViewSaveEditing);
+        HomeAnimUtils.attachSpringTouch(this.image_view_exit);
+        HomeAnimUtils.attachSpringTouch(this.undo);
+        HomeAnimUtils.attachSpringTouch(this.redo);
+        HomeAnimUtils.animateEntrance(this.constraintLayoutSave, 0L);
+        HomeAnimUtils.animateEntrance(this.recyclerViewTools, 90L);
 
         this.undo.setOnClickListener(view -> PolishEditorActivity.this.setUndo());
         this.redo.setOnClickListener(view -> PolishEditorActivity.this.setRedo());
@@ -2803,7 +2773,7 @@ public class PolishEditorActivity extends PolishBaseActivity implements OnPolish
                 finish();
             }
         } else if (i == 900) {
-            if (intent != null && intent.getStringExtra("MESSAGE").equals("done")) {
+            if (intent != null && "done".equals(intent.getStringExtra("MESSAGE"))) {
                 if (BitmapTransfer.bitmap != null) {
 
                     new loadBitmap().execute(BitmapTransfer.bitmap);
@@ -2913,7 +2883,30 @@ public class PolishEditorActivity extends PolishBaseActivity implements OnPolish
                 e.printStackTrace();
             }
             PolishEditorActivity.this.showLoading(false);
+            if (PolishEditorActivity.this.pendingInitialModule != null) {
+                Module initialModule = PolishEditorActivity.this.pendingInitialModule;
+                PolishEditorActivity.this.pendingInitialModule = null;
+                PolishEditorActivity.this.openInitialModuleFromHome(initialModule);
+            }
         }, 300);
+    }
+
+    private void openInitialModuleFromHome(Module module) {
+        switch (module) {
+            case OVERLAY:
+            case NEON:
+            case PIX:
+            case ART:
+            case WINGS:
+            case MOTION:
+            case SPLASH:
+            case DRIP:
+                onQuShotEffectToolSelected(module);
+                break;
+            default:
+                onQuShotToolSelected(module);
+                break;
+        }
     }
 
     class SaveEditingBitmap extends AsyncTask<Void, String, String> {
@@ -2954,27 +2947,6 @@ public class PolishEditorActivity extends PolishBaseActivity implements OnPolish
         }
         getWindow().clearFlags(16);
         this.relativeLayoutLoading.setVisibility(View.GONE);
-    }
-
-    private void initInterstitialAd() {
-        adRequest = new AdRequest.Builder().build();
-
-        InterstitialAd.load(Objects.requireNonNull(this), getResources().getString(R.string.interstitial), adRequest, new InterstitialAdLoadCallback() {
-            @Override
-            public void onAdLoaded(@NonNull InterstitialAd interstitialAd) {
-                // The mInterstitialAd reference will be null until
-                // an ad is loaded.
-                mInterstitialAd = interstitialAd;
-
-            }
-
-            @Override
-            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-                // Handle the error
-
-                mInterstitialAd = null;
-            }
-        });
     }
 
     private void SaveView() {

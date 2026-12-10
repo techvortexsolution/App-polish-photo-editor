@@ -4,18 +4,18 @@
     <color name="colorAccentDark">@color/mainColor</color>
     <color name="colorPrimary">@color/mainColor</color>
     <color name="colorPrimaryDark">@color/mainColor</color>
-    <color name="dark_grey_more">#232323</color>
+    <color name="dark_grey_more">#0B0C10</color>
     <color name="mainColor">#FF4F19</color>
-    <color name="TabColor">#0B0B0B</color>
-    <color name="tintCol">#959595</color>
+    <color name="TabColor">#0D0F16</color>
+    <color name="tintCol">#B8BFCE</color>
     <color name="cropItem">#555555</color>
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
-    <color name="dark_grey">#4A4A4A</color>
+    <color name="dark_grey">#1E2130</color>
     <color name="gray">#a2404040</color>
-    <color name="grayText">#8E8E8E</color>
-    <color name="BackgroundColor">#303030</color>
-    <color name="BackgroundCardColor">#252525</color>
+    <color name="grayText">#8B93A7</color>
+    <color name="BackgroundColor">#14161F</color>
+    <color name="BackgroundCardColor">#0B0C10</color>
     <color name="black_transparent">#64000000</color>
 
     <!-- Native Ad Colors -->
@@ -24,6 +24,20 @@
     <color name="ad_heading_color">#000000</color>
     <color name="ad_body_text_color">#232222</color>
 
-
+    <!-- Redesigned Home Screen Studio Palette -->
+    <color name="home_bg">#0B0C10</color>
+    <color name="home_surface">#14161F</color>
+    <color name="home_surface_elevated">#1D202D</color>
+    <color name="home_border_subtle">#24FFFFFF</color>
+    <color name="home_text_primary">#FFFFFF</color>
+    <color name="home_text_secondary">#A6ADBF</color>
+    <color name="home_text_muted">#70778C</color>
+    <color name="home_accent_coral">#FF4F19</color>
+    <color name="home_accent_pink">#FF2E93</color>
+    <color name="home_accent_purple">#7C4DFF</color>
+    <color name="home_accent_cyan">#00D2FF</color>
+    <color name="home_accent_emerald">#00E676</color>
+    <color name="home_accent_amber">#FFB300</color>
+    <color name="ic_launcher_background">#07060E</color>
 
 </resources>

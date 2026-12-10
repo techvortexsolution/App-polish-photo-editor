@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.namelox.photo.editor.R;
 import com.namelox.photo.editor.module.Module;
+import com.namelox.photo.editor.utils.HomeAnimUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -71,6 +72,7 @@ public class PolishDrawToolsAdapter extends RecyclerView.Adapter<PolishDrawTools
             this.image_view_tool_icon = view.findViewById(R.id.image_view_adjust_icon);
             this.text_view_tool_name = view.findViewById(R.id.text_view_adjust_name);
             this.relative_layout_wrapper_tool = view.findViewById(R.id.linear_layout_wrapper_adjust);
+            HomeAnimUtils.attachSpringTouch(this.relative_layout_wrapper_tool);
             this.relative_layout_wrapper_tool.setOnClickListener(view1 ->
                     PolishDrawToolsAdapter.this.onQuShotDrawItemSelected.onQuShotDrawToolSelected((PolishDrawToolsAdapter.this.toolModelArrayList.get(ViewHolder.this.getLayoutPosition())).toolType));
         }

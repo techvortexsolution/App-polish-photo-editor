@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.namelox.photo.editor.R;
 import com.namelox.photo.editor.module.Module;
+import com.namelox.photo.editor.utils.HomeAnimUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -72,6 +73,7 @@ public class GridItemToolsAdapter extends RecyclerView.Adapter<GridItemToolsAdap
             super(view);
             this.image_view_tool_icon = view.findViewById(R.id.image_view_tool_icon);
             this.text_view_tool_name = view.findViewById(R.id.text_view_tool_name);
+            HomeAnimUtils.attachSpringTouch(view);
             view.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View view) {
                     ToolModel toolModel = GridItemToolsAdapter.this.mToolList.get(ViewHolder.this.getLayoutPosition());

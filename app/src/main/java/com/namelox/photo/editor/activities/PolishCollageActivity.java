@@ -54,13 +54,6 @@ import androidx.viewpager.widget.ViewPager;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.transition.Transition;
-import com.google.android.gms.ads.AdError;
-import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.AdView;
-import com.google.android.gms.ads.FullScreenContentCallback;
-import com.google.android.gms.ads.LoadAdError;
-import com.google.android.gms.ads.interstitial.InterstitialAd;
-import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
 import com.hold1.keyboardheightprovider.KeyboardHeightProvider;
 import com.namelox.photo.editor.R;
 import com.namelox.photo.editor.adapters.AspectAdapter;
@@ -95,6 +88,7 @@ import com.namelox.photo.editor.polish.grid.PolishGrid;
 import com.namelox.photo.editor.polish.grid.PolishLayout;
 import com.namelox.photo.editor.polish.grid.PolishLayoutParser;
 import com.namelox.photo.editor.preference.Preference;
+import com.namelox.photo.editor.utils.HomeAnimUtils;
 import com.namelox.photo.editor.sticker.DrawableSticker;
 import com.namelox.photo.editor.sticker.Sticker;
 import com.namelox.photo.editor.utils.CollageUtils;
@@ -204,9 +198,6 @@ public class PolishCollageActivity extends PolishBaseActivity implements GridToo
     private View viewColor;
     private View viewGradient;
     private View viewBlur;
-    private InterstitialAd mInterstitialAd;
-    private AdRequest adRequest;
-    private AdView adView;
     private General generalModel;
 
     public void onCreate(@Nullable Bundle bundle) {
@@ -219,7 +210,12 @@ public class PolishCollageActivity extends PolishBaseActivity implements GridToo
         this.deviceWidth = getResources().getDisplayMetrics().widthPixels;
         this.deviceHeight = getResources().getDisplayMetrics().heightPixels;
 
-        findViewById(R.id.image_view_exit).setOnClickListener(view -> PolishCollageActivity.this.onBackPressed());
+        View exitBtn = findViewById(R.id.image_view_exit);
+        exitBtn.setOnClickListener(view -> PolishCollageActivity.this.onBackPressed());
+        HomeAnimUtils.attachSpringTouch(exitBtn);
+        HomeAnimUtils.attachSpringTouch(findViewById(R.id.text_view_save));
+        HomeAnimUtils.animateEntrance(findViewById(R.id.constraint_save_control), 0L);
+        HomeAnimUtils.animateEntrance(findViewById(R.id.recycler_view_tools), 90L);
         this.queShotGridView = findViewById(R.id.collage_view);
         this.bannerContainer = findViewById(R.id.bannerContainer);
         this.constraintLayoutSaveText = findViewById(R.id.constraint_layout_confirm_save_text);
@@ -355,45 +351,8 @@ public class PolishCollageActivity extends PolishBaseActivity implements GridToo
             PolishCollageActivity.this.openTextFragment();
         });
 
-            //init Ads
-            initInterstitialAd();
-            adView = findViewById(R.id.adView);
-            adRequest = new AdRequest.Builder().build();
-            adView.loadAd(adRequest);
-
-
         this.text_view_save = findViewById(R.id.text_view_save);
-        this.text_view_save.setOnClickListener(view -> {
-
-            if (mInterstitialAd != null) {
-                mInterstitialAd.show(Objects.requireNonNull(PolishCollageActivity.this));
-                mInterstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
-                    @Override
-                    public void onAdDismissedFullScreenContent() {
-                        // Called when fullscreen content is dismissed.
-                        SaveView();
-                    }
-
-                    @Override
-                    public void onAdFailedToShowFullScreenContent(AdError adError) {
-                        // Called when fullscreen content failed to show.
-                        SaveView();
-                    }
-
-                    @Override
-                    public void onAdShowedFullScreenContent() {
-                        // Called when fullscreen content is shown.
-                        // Make sure to set your reference to null so you don't
-                        // show it a second time.
-                        mInterstitialAd = null;
-                    }
-
-                });
-            } else {
-                SaveView();
-                    initInterstitialAd();
-            }
-        });
+        this.text_view_save.setOnClickListener(view -> SaveView());
         this.imageViewAddSticker = findViewById(R.id.imageViewAddSticker);
         this.imageViewAddSticker.setVisibility(View.GONE);
         this.imageViewAddSticker.setOnClickListener(view -> {
@@ -556,9 +515,6 @@ public class PolishCollageActivity extends PolishBaseActivity implements GridToo
                     if(recycler_view_collage!=null)recycler_view_collage.getAdapter().notifyDataSetChanged();*/
 
                     recyclerViewTools.setVisibility(View.VISIBLE);
-                    adView = findViewById(R.id.adView);
-                    adView.setVisibility(View.GONE);
-                    mInterstitialAd=null;
                 }
             });
 
@@ -1554,27 +1510,6 @@ public class PolishCollageActivity extends PolishBaseActivity implements GridToo
         }
         getWindow().clearFlags(16);
         this.relativeLayoutLoading.setVisibility(View.GONE);
-    }
-
-    private void initInterstitialAd() {
-        adRequest = new AdRequest.Builder().build();
-
-        InterstitialAd.load(Objects.requireNonNull(this), getResources().getString(R.string.interstitial), adRequest, new InterstitialAdLoadCallback() {
-            @Override
-            public void onAdLoaded(@NonNull InterstitialAd interstitialAd) {
-                // The mInterstitialAd reference will be null until
-                // an ad is loaded.
-                mInterstitialAd = interstitialAd;
-
-            }
-
-            @Override
-            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-                // Handle the error
-
-                mInterstitialAd = null;
-            }
-        });
     }
 
 }

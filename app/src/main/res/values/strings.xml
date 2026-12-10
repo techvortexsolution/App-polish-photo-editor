@@ -1,14 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Polish</string>
+    <string name="app_name">Pixora: Photo Editor &amp; Collage</string>
+    <string name="brand_name">Pixora</string>
     <!-- OneSignal ID -->
     <string name="oneSignal_id" translatable="false">caf94bcc-0fd4-4ed1-8782-135bced8b773</string>
-
-    <!-- Admob Ads -->
-    <string name="id_app_ads">ca-app-pub-3940256099942544~3347511713</string>
-    <string name="interstitial">ca-app-pub-3940256099942544/1033173712</string>
-    <string name="banner_id">ca-app-pub-3940256099942544/6300978111</string>
-    <string name="native_ads">ca-app-pub-3940256099942544/2247696110</string>
 
     <!--Email, Privacy, Developer Acount-->
     <string name="email_feedback">email@gmail.com</string>
@@ -17,7 +12,7 @@
 
     <!--File Provider-->
     <!-- change file provider package name without remove ".provider" -->
-    <string name="file_provider">com.polish.photoeditor.pro.provider</string>
+    <string name="file_provider">com.vortex.pixora.photoeditor.provider</string>
 
     <string name="text_title_dialog_sort_by_photo">Sort photo by</string>
     <string name="text_title_dialog_sort_by_album">Sort album by</string>
@@ -110,5 +105,59 @@
     <string name="selector_action_done">Done (%1$d/%2$d)</string>
     <string name="selector_reach_max_image_hint">You have selected %d images already!</string>
     <string name="no_result_found">Min images 2!</string>
+
+    <!-- Redesigned Home Screen -->
+    <string name="home_studio_badge">STUDIO</string>
+    <string name="home_hero_title">Create Magic\nin Every Shot</string>
+    <string name="home_hero_subtitle">Filters, Neon, Drip, AI Cutout &amp; 20+ Pro Tools</string>
+    <string name="home_start_editing">New Project</string>
+    <string name="home_collage_title">Collage</string>
+    <string name="home_collage_subtitle">2–9 Photos • Grids</string>
+    <string name="home_camera_title">Camera</string>
+    <string name="home_camera_subtitle">Snap &amp; Edit</string>
+    <string name="home_section_spotlight">Featured Effects</string>
+    <string name="home_section_magic">Magic &amp; AI Studio</string>
+    <string name="home_section_tools">Pro Editing Tools</string>
+    <string name="home_section_recent">Quick Pick</string>
+    <string name="home_recent_unlock_title">Access Your Gallery</string>
+    <string name="home_recent_unlock_subtitle">Tap to preview recent photos right here for 1-tap editing</string>
+    <string name="home_recent_unlock_cta">Allow</string>
+
+    <!-- Redesigned Splash Screen -->
+    <string name="splash_tagline">Pro Photo Editor &amp; AI Studio</string>
+    <string name="splash_loading">Preparing your creative studio…</string>
+
+    <!-- Redesigned Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_brand_subtitle">Photo Editor, Collages &amp; AI Effects</string>
+    <string name="settings_section_community">Community &amp; Support</string>
+    <string name="settings_section_studio">Studio &amp; Apps</string>
+    <string name="settings_section_legal">Legal &amp; Info</string>
+    <string name="settings_rate_subtitle">Enjoying Pixora? Tap to rate us 5 stars</string>
+    <string name="settings_share_title">Share With Friends</string>
+    <string name="settings_share_subtitle">Invite friends to edit &amp; create</string>
+    <string name="settings_feedback_subtitle">Report a bug or request a feature</string>
+    <string name="settings_cache_title">Clear Cache</string>
+    <string name="settings_cache_subtitle_format">%s cached • Tap to clean</string>
+    <string name="settings_cache_empty">Cache is clean</string>
+    <string name="settings_cache_cleared">Cache cleared</string>
+    <string name="settings_more_apps_title">More Apps</string>
+    <string name="settings_more_apps_subtitle">Explore more creative tools from us</string>
+    <string name="settings_privacy_subtitle">How we protect your privacy</string>
+
+    <!-- Redesigned Picker, Editor, Collage, Share & Eraser -->
+    <string name="picker_hint_single">Tap a photo to start editing</string>
+    <string name="picker_hint_collage">Select 2–9 photos for your collage</string>
+    <string name="editor_save_cta">Save</string>
+    <string name="collage_studio_title">Collage Studio</string>
+    <string name="share_saved_badge">Saved to Gallery</string>
+    <string name="share_primary_cta">Share Photo</string>
+    <string name="share_edit_another">Back to Home</string>
+    <string name="share_app_not_installed">App is not installed</string>
+    <string name="eraser_studio_title">Cutout Studio</string>
+    <string name="eraser_done_cta">Done</string>
+    <string name="dialog_exit_title">Discard Edits?</string>
+    <string name="dialog_discard_action">Discard Changes</string>
+    <string name="dialog_keep_editing">Keep Editing</string>
 
 </resources>

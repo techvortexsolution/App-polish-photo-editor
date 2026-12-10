@@ -10,24 +10,30 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/constraintLayoutSave"
         android:layout_width="match_parent"
-        android:layout_height="45dp"
-        android:background="@color/BackgroundCardColor"
+        android:layout_height="56dp"
+        android:background="@color/home_bg"
+        android:paddingHorizontal="14dp"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
             android:id="@+id/image_view_exit"
-            android:layout_width="45dp"
-            android:layout_height="45dp"
-            android:padding="11dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_home_circle_btn"
+            android:padding="10dp"
             android:src="@drawable/ic_round_arrow_back"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/white" />
 
         <LinearLayout
             android:layout_width="wrap_content"
-            android:layout_height="match_parent"
+            android:layout_height="38dp"
+            android:background="@drawable/bg_studio_capsule"
+            android:gravity="center_vertical"
             android:orientation="horizontal"
+            android:paddingHorizontal="6dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -35,33 +41,34 @@
 
             <com.balysv.materialripple.MaterialRippleLayout
                 style="@style/RippleStyleWhite"
-                android:layout_width="45dp"
-                android:layout_height="45dp"
-                android:layout_marginEnd="10dp"
-                android:layout_marginStart="10dp">
+                android:layout_width="38dp"
+                android:layout_height="36dp">
 
                 <ImageView
                     android:id="@+id/undo"
-                    android:layout_width="45dp"
-                    android:layout_height="45dp"
-                    android:padding="11dp"
+                    android:layout_width="38dp"
+                    android:layout_height="36dp"
+                    android:padding="9dp"
                     android:src="@drawable/ic_undo" />
 
             </com.balysv.materialripple.MaterialRippleLayout>
 
+            <View
+                android:layout_width="1dp"
+                android:layout_height="16dp"
+                android:background="#24FFFFFF" />
+
             <com.balysv.materialripple.MaterialRippleLayout
                 style="@style/RippleStyleWhite"
-                android:layout_width="45dp"
-                android:layout_height="45dp"
-                android:layout_marginEnd="10dp"
-                android:layout_marginStart="10dp">
+                android:layout_width="38dp"
+                android:layout_height="36dp">
 
                 <ImageView
                     android:id="@+id/redo"
-                    android:layout_width="45dp"
-                    android:layout_height="45dp"
-                    android:padding="11dp"
-                    android:src="@drawable/ic_redo"/>
+                    android:layout_width="38dp"
+                    android:layout_height="36dp"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_redo" />
 
             </com.balysv.materialripple.MaterialRippleLayout>
 
@@ -69,36 +76,38 @@
 
         <TextView
             android:id="@+id/text_view_save"
-            android:layout_width="70dp"
-            android:layout_height="45dp"
+            android:layout_width="76dp"
+            android:layout_height="36dp"
             android:layout_gravity="center|right"
-            android:layout_marginEnd="10dp"
-            android:layout_marginStart="10dp"
-            android:textColor="@color/mainColor"
-            android:gravity="center"
-            android:text="Save"
+            android:background="@drawable/bg_home_pill_active"
             android:fontFamily="@font/font"
-            android:textSize="17sp"
+            android:gravity="center"
+            android:text="@string/editor_save_cta"
+            android:textColor="@color/white"
+            android:textSize="13.5sp"
+            android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>
+            app:layout_constraintTop_toTopOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/constraint_layout_confirm_save_overlay"
         android:layout_width="match_parent"
-        android:layout_height="45dp"
-        android:background="@color/BackgroundCardColor"
+        android:layout_height="56dp"
+        android:background="@color/home_bg"
+        android:paddingHorizontal="14dp"
         android:visibility="gone"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
             android:id="@+id/imageViewCloseOverlay"
-            android:layout_width="45dp"
-            android:layout_height="45dp"
-            android:padding="11dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_home_circle_btn"
             android:onClick="onClick"
+            android:padding="10dp"
             android:src="@drawable/ic_close"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -106,10 +115,11 @@
 
         <ImageView
             android:id="@+id/imageViewSaveOverlay"
-            android:layout_width="45dp"
-            android:layout_height="45dp"
-            android:padding="11dp"
+            android:layout_width="44dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_home_pill_active"
             android:onClick="onClick"
+            android:padding="8dp"
             android:src="@drawable/ic_done"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -120,16 +130,19 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/constraint_layout_confirm_save_text"
         android:layout_width="match_parent"
-        android:layout_height="45dp"
+        android:layout_height="56dp"
+        android:background="@color/home_bg"
+        android:paddingHorizontal="14dp"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent">
 
         <ImageView
             android:id="@+id/imageViewCloseText"
-            android:layout_width="45dp"
-            android:layout_height="45dp"
-            android:padding="11dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_home_circle_btn"
             android:onClick="onClick"
+            android:padding="10dp"
             android:src="@drawable/ic_round_close"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -138,10 +151,11 @@
 
         <ImageView
             android:id="@+id/imageViewSaveText"
-            android:layout_width="45dp"
-            android:layout_height="45dp"
-            android:padding="11dp"
+            android:layout_width="44dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_home_pill_active"
             android:onClick="onClick"
+            android:padding="8dp"
             android:src="@drawable/ic_round_check"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -152,17 +166,19 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/constraint_layout_confirm_save_sticker"
         android:layout_width="match_parent"
-        android:layout_height="45dp"
+        android:layout_height="56dp"
+        android:background="@color/home_bg"
+        android:paddingHorizontal="14dp"
         android:visibility="gone"
-        android:background="@color/BackgroundColor"
         app:layout_constraintBottom_toBottomOf="parent">
 
         <ImageView
             android:id="@+id/image_view_close_sticker"
-            android:layout_width="45dp"
-            android:layout_height="45dp"
-            android:padding="11dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_home_circle_btn"
             android:onClick="onClick"
+            android:padding="10dp"
             android:src="@drawable/ic_close"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -171,10 +187,11 @@
 
         <ImageView
             android:id="@+id/image_view_save_sticker"
-            android:layout_width="45dp"
-            android:layout_height="45dp"
-            android:padding="11dp"
+            android:layout_width="44dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_home_pill_active"
             android:onClick="onClick"
+            android:padding="8dp"
             android:src="@drawable/ic_done"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -188,15 +205,6 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:orientation="vertical">
-        <com.google.android.gms.ads.AdView
-            xmlns:ads="http://schemas.android.com/apk/res-auto"
-            android:id="@+id/adView"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            ads:adSize="BANNER"
-            ads:adUnitId="@string/banner_id" />
-
-
     </LinearLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -227,7 +235,7 @@
             android:id="@+id/guideline"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:layout_constraintGuide_end="70dp"
+            app:layout_constraintGuide_end="76dp"
             android:orientation="horizontal"/>
 
         <RelativeLayout
@@ -262,7 +270,8 @@
             android:id="@+id/constraint_layout_effects"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/BackgroundColor"
+            android:background="@drawable/bg_studio_bottom_sheet"
+            android:paddingTop="6dp"
             android:visibility="gone"
             app:layout_constraintBottom_toTopOf="@id/recyclerViewTools">
 
@@ -281,7 +290,8 @@
             android:id="@+id/constraint_layout_blur_sqaure"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/BackgroundColor"
+            android:background="@drawable/bg_studio_bottom_sheet"
+            android:paddingTop="6dp"
             android:visibility="gone"
             app:layout_constraintBottom_toTopOf="@id/recyclerViewTools">
 
@@ -300,7 +310,8 @@
             android:id="@+id/constraint_layout_draw"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/BackgroundColor"
+            android:background="@drawable/bg_studio_bottom_sheet"
+            android:paddingTop="6dp"
             android:visibility="gone"
             app:layout_constraintBottom_toTopOf="@id/recyclerViewTools">
 
@@ -317,10 +328,11 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerViewTools"
             android:layout_width="match_parent"
-            android:background="@color/BackgroundColor"
-            android:layout_height="70dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            />
+            android:layout_height="76dp"
+            android:background="@drawable/bg_studio_bottom_sheet"
+            android:clipToPadding="false"
+            android:paddingHorizontal="6dp"
+            app:layout_constraintBottom_toBottomOf="parent" />
 
         <!--Filter-->
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -359,7 +371,8 @@
                 android:id="@+id/constraintLayoutFilter"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/BackgroundColor"
+                android:background="@drawable/bg_studio_bottom_sheet"
+                android:paddingTop="4dp"
                 app:layout_constraintBottom_toBottomOf="parent">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -503,7 +516,8 @@
                 android:id="@+id/cnstraintLayoutRecycler"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/BackgroundColor"
+                android:background="@drawable/bg_studio_bottom_sheet"
+                android:paddingTop="4dp"
                 app:layout_constraintBottom_toBottomOf="parent">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -654,7 +668,8 @@
                 android:id="@+id/constraintLayoutOverlay"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/BackgroundColor"
+                android:background="@drawable/bg_studio_bottom_sheet"
+                android:paddingTop="4dp"
                 app:layout_constraintBottom_toBottomOf="parent">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -918,7 +933,8 @@
             android:orientation="vertical"
             android:visibility="gone"
             android:elevation="400dp"
-            android:background="@color/BackgroundColor"
+            android:background="@drawable/bg_studio_bottom_sheet"
+            android:paddingTop="4dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent">
@@ -1117,7 +1133,8 @@
             android:id="@+id/constraintLayoutPaint"
             android:layout_width="match_parent"
             android:visibility="gone"
-            android:background="@color/BackgroundColor"
+            android:background="@drawable/bg_studio_bottom_sheet"
+            android:paddingTop="6dp"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent">
@@ -1471,7 +1488,8 @@
             android:id="@+id/constraintLayoutNeon"
             android:layout_width="match_parent"
             android:visibility="gone"
-            android:background="@color/BackgroundColor"
+            android:background="@drawable/bg_studio_bottom_sheet"
+            android:paddingTop="6dp"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent">
@@ -1784,7 +1802,8 @@
             android:id="@+id/constraintLayoutMagic"
             android:layout_width="match_parent"
             android:visibility="gone"
-            android:background="@color/BackgroundColor"
+            android:background="@drawable/bg_studio_bottom_sheet"
+            android:paddingTop="6dp"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent">
@@ -2067,23 +2086,21 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:visibility="gone"
-            android:background="@color/BackgroundColor"
+            android:background="@drawable/bg_studio_bottom_sheet"
             app:layout_constraintBottom_toBottomOf="parent">
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
-                android:layout_height="70dp"
-                android:background="@color/BackgroundColor"
+                android:layout_height="76dp"
                 app:layout_constraintBottom_toBottomOf="parent">
 
                 <RelativeLayout
                     android:id="@+id/relative_layout_add_text"
-                    android:layout_width="100dp"
-                    android:layout_height="40dp"
-                    android:background="@drawable/background_card"
-                    android:backgroundTint="@color/mainColor"
-                    android:paddingStart="10dp"
-                    android:paddingEnd="10dp"
+                    android:layout_width="136dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/bg_home_pill_active"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
                     android:clickable="true"
                     android:focusable="true"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -2095,8 +2112,9 @@
                         android:textColor="@color/white"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="5dp"
                         android:text="Add Text"
+                        android:textStyle="bold"
+                        android:textSize="13.5sp"
                         android:fontFamily="@font/font"
                         android:layout_centerInParent="true"/>
 

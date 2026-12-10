@@ -1,21 +1,31 @@
 package com.namelox.photo.editor.activities;
 
+import android.animation.ObjectAnimator;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
-import android.util.Log;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.format.Formatter;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.AdView;
+import com.bumptech.glide.Glide;
 import com.namelox.photo.editor.R;
 import com.namelox.photo.editor.dialog.RateDialog;
+import com.namelox.photo.editor.utils.HomeAnimUtils;
+
+import java.io.File;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class PolishSettingsActivity extends AppCompatActivity {
 
@@ -24,46 +34,51 @@ public class PolishSettingsActivity extends AppCompatActivity {
     public LinearLayout relativeLayoutFeedBack;
     public LinearLayout relativeLayoutPrivacy;
     public LinearLayout relativeLayoutApps;
-    private AdView adView;
-    private AdRequest adRequest;
+    private LinearLayout linearLayoutClearCache;
+    private TextView textCacheSubtitle;
 
+    private final ExecutorService cacheExecutor = Executors.newSingleThreadExecutor();
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private ObjectAnimator topOrbAnimator;
+    private ObjectAnimator bottomOrbAnimator;
 
-
+    @Override
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         getWindow().setFlags(1024, 1024);
         setContentView(R.layout.activity_polish_settings);
-        setSupportActionBar(findViewById(R.id.toolbar));
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        getSupportActionBar().setTitle("Settings");
 
-            //init Ads
-           // MobileAds.initialize(PolishSettingsActivity.this, (OnInitializationCompleteListener) initializationStatus -> { });
-            adView = findViewById(R.id.adView);
-            adRequest = new AdRequest.Builder().build();
-            adView.loadAd(adRequest);
-
+        View btnBack = findViewById(R.id.buttonSettingsBack);
         this.relativeLayoutShare = findViewById(R.id.linearLayoutShare);
         this.relativeLayoutRate = findViewById(R.id.linearLayoutRate);
         this.relativeLayoutFeedBack = findViewById(R.id.linearLayoutFeedback);
         this.relativeLayoutPrivacy = findViewById(R.id.linearLayoutPrivacy);
         this.relativeLayoutApps = findViewById(R.id.linearLayoutApps);
+        this.linearLayoutClearCache = findViewById(R.id.linearLayoutClearCache);
+        this.textCacheSubtitle = findViewById(R.id.textCacheSubtitle);
+
+        populateVersionInfo();
+        attachAnimations();
+        refreshCacheSize();
+
+        btnBack.setOnClickListener(v -> onBackPressed());
 
         this.relativeLayoutShare.setOnClickListener(view -> {
             Intent myapp = new Intent(Intent.ACTION_SEND);
             myapp.setType("text/plain");
-            myapp.putExtra(Intent.EXTRA_TEXT, "Download this awesome app\n https://play.google.com/store/apps/details?id=" + getPackageName() + " \n");
-            startActivity(myapp);
+            myapp.putExtra(
+                    Intent.EXTRA_TEXT,
+                    "Download this awesome app\n https://play.google.com/store/apps/details?id=" + getPackageName() + " \n"
+            );
+            startActivity(Intent.createChooser(myapp, getString(R.string.settings_share_title)));
         });
 
-        this.relativeLayoutRate.setOnClickListener(view -> {
-            new RateDialog(PolishSettingsActivity.this, false).show();
-        });
+        this.relativeLayoutRate.setOnClickListener(view -> new RateDialog(PolishSettingsActivity.this, false).show());
 
         this.relativeLayoutFeedBack.setOnClickListener(view -> {
             Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
             emailIntent.setData(Uri.parse("mailto:"));
-            emailIntent.putExtra(android.content.Intent.EXTRA_EMAIL, new String[]{getResources().getString(R.string.email_feedback)});
+            emailIntent.putExtra(Intent.EXTRA_EMAIL, new String[]{getResources().getString(R.string.email_feedback)});
             emailIntent.putExtra(Intent.EXTRA_TEXT, "");
             emailIntent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name));
 
@@ -76,45 +91,136 @@ public class PolishSettingsActivity extends AppCompatActivity {
             }
         });
 
+        this.linearLayoutClearCache.setOnClickListener(view -> clearAppCache());
+
         this.relativeLayoutPrivacy.setOnClickListener(view -> {
-
             try {
-                PolishSettingsActivity.this.startActivity(new Intent("android.intent.action.VIEW", Uri.parse(getString(R.string.policy_url))));
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.policy_url))));
             } catch (Exception ignored) {
-            }
-
-/*
-            Intent privacy = new Intent(PolishSettingsActivity.this, PolicyActivity.class);
-            startActivity(privacy);
-
- */
-        });
-
-        this.relativeLayoutApps.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Log.d("qq","moreApp");
-                try {
-                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://search?q=pub:" + getString(R.string.developer_account_link))));
-                } catch (android.content.ActivityNotFoundException anfe) {
-                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("http://play.google.com/store/apps/developer?id=" + getString(R.string.developer_account_link))));
-                }
+                startActivity(new Intent(PolishSettingsActivity.this, PolicyActivity.class));
             }
         });
 
+        this.relativeLayoutApps.setOnClickListener(v -> {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://search?q=pub:" + getString(R.string.developer_account_link))));
+            } catch (ActivityNotFoundException anfe) {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("http://play.google.com/store/apps/developer?id=" + getString(R.string.developer_account_link))));
+            }
+        });
     }
 
+    private void populateVersionInfo() {
+        String versionName = "1.0";
+        try {
+            PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
+            if (info.versionName != null && !info.versionName.isEmpty()) {
+                versionName = info.versionName;
+            }
+        } catch (PackageManager.NameNotFoundException ignored) {
+        }
+        TextView versionBadge = findViewById(R.id.textSettingsVersionBadge);
+        TextView footer = findViewById(R.id.textSettingsFooter);
+        versionBadge.setText("v" + versionName);
+        footer.setText(getString(R.string.brand_name) + " Studio • Version " + versionName);
+    }
+
+    private void attachAnimations() {
+        topOrbAnimator = HomeAnimUtils.startAmbientFloat(findViewById(R.id.settingsOrbTop), 24f, 4200L);
+        bottomOrbAnimator = HomeAnimUtils.startAmbientFloat(findViewById(R.id.settingsOrbBottom), 28f, 5000L);
+
+        HomeAnimUtils.attachSpringTouch(findViewById(R.id.buttonSettingsBack));
+        HomeAnimUtils.attachSpringTouch(this.relativeLayoutRate);
+        HomeAnimUtils.attachSpringTouch(this.relativeLayoutShare);
+        HomeAnimUtils.attachSpringTouch(this.relativeLayoutFeedBack);
+        HomeAnimUtils.attachSpringTouch(this.linearLayoutClearCache);
+        HomeAnimUtils.attachSpringTouch(this.relativeLayoutApps);
+        HomeAnimUtils.attachSpringTouch(this.relativeLayoutPrivacy);
+
+        HomeAnimUtils.animateEntrance(findViewById(R.id.layoutSettingsHeader), 0L);
+        HomeAnimUtils.animateEntrance(findViewById(R.id.cardSettingsBrand), 60L);
+        HomeAnimUtils.animateEntrance(findViewById(R.id.cardSectionCommunity), 130L);
+        HomeAnimUtils.animateEntrance(findViewById(R.id.cardSectionStudio), 200L);
+        HomeAnimUtils.animateEntrance(findViewById(R.id.cardSectionLegal), 270L);
+    }
+
+    private void refreshCacheSize() {
+        cacheExecutor.execute(() -> {
+            long bytes = getDirSize(getCacheDir()) + getDirSize(getExternalCacheDir());
+            mainHandler.post(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                if (bytes <= 4096L) {
+                    textCacheSubtitle.setText(R.string.settings_cache_empty);
+                } else {
+                    String formatted = Formatter.formatShortFileSize(this, bytes);
+                    textCacheSubtitle.setText(getString(R.string.settings_cache_subtitle_format, formatted));
+                }
+            });
+        });
+    }
+
+    private void clearAppCache() {
+        Glide.get(this).clearMemory();
+        cacheExecutor.execute(() -> {
+            try {
+                Glide.get(getApplicationContext()).clearDiskCache();
+            } catch (Exception ignored) {
+            }
+            deleteDirContents(getCacheDir());
+            deleteDirContents(getExternalCacheDir());
+            mainHandler.post(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                textCacheSubtitle.setText(R.string.settings_cache_empty);
+                Toast.makeText(PolishSettingsActivity.this, R.string.settings_cache_cleared, Toast.LENGTH_SHORT).show();
+            });
+        });
+    }
+
+    private long getDirSize(File dir) {
+        if (dir == null || !dir.exists()) return 0L;
+        if (dir.isFile()) return dir.length();
+        File[] children = dir.listFiles();
+        if (children == null) return 0L;
+        long total = 0L;
+        for (File child : children) {
+            total += getDirSize(child);
+        }
+        return total;
+    }
+
+    private void deleteDirContents(File dir) {
+        if (dir == null || !dir.exists()) return;
+        File[] children = dir.listFiles();
+        if (children == null) return;
+        for (File child : children) {
+            if (child.isDirectory()) {
+                deleteDirContents(child);
+            }
+            //noinspection ResultOfMethodCallIgnored
+            child.delete();
+        }
+    }
+
+    @Override
     public boolean onOptionsItemSelected(MenuItem menuItem) {
-        if (menuItem.getItemId() == 16908332) {
+        if (menuItem.getItemId() == android.R.id.home) {
             onBackPressed();
         }
         return super.onOptionsItemSelected(menuItem);
     }
 
+    @Override
+    public void onBackPressed() {
+        super.onBackPressed();
+        overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
+    }
 
     @Override
     protected void onDestroy() {
+        mainHandler.removeCallbacksAndMessages(null);
+        if (topOrbAnimator != null) topOrbAnimator.cancel();
+        if (bottomOrbAnimator != null) bottomOrbAnimator.cancel();
+        cacheExecutor.shutdownNow();
         super.onDestroy();
     }
-
 }

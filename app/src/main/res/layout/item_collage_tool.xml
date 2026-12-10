@@ -2,36 +2,45 @@
 <com.balysv.materialripple.MaterialRippleLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     style="@style/RippleStyleWhite"
-    android:layout_width="70dp"
-    android:layout_height="70dp">
+    android:layout_width="72dp"
+    android:layout_height="76dp">
 
     <RelativeLayout
         android:id="@+id/relative_layout_wrapper_tool"
-        android:layout_width="70dp"
-        android:layout_height="70dp"
-        android:gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
         android:clickable="true"
-        android:focusable="true">
+        android:focusable="true"
+        android:gravity="center">
 
-        <ImageView
-            android:id="@+id/image_view_tool_icon"
-            android:layout_width="21dp"
-            android:layout_height="21dp"
-            android:src="@drawable/ic_filter"
+        <FrameLayout
+            android:id="@+id/wrapToolIcon"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
             android:layout_centerHorizontal="true"
-            app:tint="@color/white" />
+            android:background="@drawable/bg_home_tool_icon">
+
+            <ImageView
+                android:id="@+id/image_view_tool_icon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_filter"
+                app:tint="@color/white" />
+        </FrameLayout>
 
         <TextView
             android:id="@+id/text_view_tool_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_below="@id/image_view_tool_icon"
+            android:layout_below="@id/wrapToolIcon"
             android:layout_centerHorizontal="true"
-            android:layout_marginTop="8dp"
-            android:textSize="11sp"
+            android:layout_marginTop="5dp"
+            android:fontFamily="@font/font"
             android:text="editing"
-            android:textStyle="bold"
-            android:textColor="@color/tintCol"/>
+            android:textColor="@color/tintCol"
+            android:textSize="10.5sp"
+            android:textStyle="bold" />
 
     </RelativeLayout>
 

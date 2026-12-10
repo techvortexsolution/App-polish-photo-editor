@@ -1,26 +1,178 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:layout_width="match_parent"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:background="@color/BackgroundColor"
-    xmlns:android="http://schemas.android.com/apk/res/android">
+    android:background="@color/home_bg">
 
-    <ImageView
-        android:id="@+id/imageViewLogo"
-        android:layout_gravity="center"
-        android:layout_width="80dp"
-        android:layout_height="80dp"
-        android:src="@drawable/logo"/>
+    <!-- Ambient Studio Orbs -->
+    <View
+        android:id="@+id/splashOrbTop"
+        android:layout_width="320dp"
+        android:layout_height="320dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="-85dp"
+        android:layout_marginEnd="-75dp"
+        android:background="@drawable/bg_home_orb_coral" />
 
-    <TextView
-        android:id="@+id/textViewTitle"
-        android:layout_width="wrap_content"
+    <View
+        android:id="@+id/splashOrbBottom"
+        android:layout_width="340dp"
+        android:layout_height="340dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="-95dp"
+        android:layout_marginBottom="-90dp"
+        android:background="@drawable/bg_home_orb_purple" />
+
+    <!-- Centerpiece Brand Emblem & Title -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="15dp"
-        android:text="@string/app_name"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:textColor="@color/white"/>
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="28dp">
 
-</LinearLayout>
+        <FrameLayout
+            android:id="@+id/splashLogoContainer"
+            android:layout_width="178dp"
+            android:layout_height="178dp">
+
+            <!-- Soft Radial Halo -->
+            <View
+                android:id="@+id/splashLogoHalo"
+                android:layout_width="176dp"
+                android:layout_height="176dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_splash_logo_halo" />
+
+            <!-- Rotating Gradient Glow Ring -->
+            <View
+                android:id="@+id/splashGlowRing"
+                android:layout_width="118dp"
+                android:layout_height="118dp"
+                android:layout_gravity="center"
+                android:alpha="0.55"
+                android:background="@drawable/bg_splash_glow_ring" />
+
+            <!-- Elevated Glass Logo Card -->
+            <FrameLayout
+                android:id="@+id/splashLogoCard"
+                android:layout_width="106dp"
+                android:layout_height="106dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_splash_logo_frame"
+                android:padding="12dp">
+
+                <com.makeramen.roundedimageview.RoundedImageView
+                    android:id="@+id/imageViewLogo"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/logo"
+                    app:riv_corner_radius="18dp" />
+            </FrameLayout>
+
+            <!-- Twinkling Studio Sparkles -->
+            <ImageView
+                android:id="@+id/splashSparkleOne"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="24dp"
+                android:layout_marginEnd="20dp"
+                android:src="@drawable/ic_sparkle"
+                app:tint="@color/home_accent_coral" />
+
+            <ImageView
+                android:id="@+id/splashSparkleTwo"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_gravity="bottom|start"
+                android:layout_marginStart="24dp"
+                android:layout_marginBottom="26dp"
+                android:src="@drawable/ic_sparkle"
+                app:tint="@color/home_accent_cyan" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/splashBrandRow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/textViewTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/font"
+                android:letterSpacing="0.02"
+                android:text="@string/brand_name"
+                android:textColor="@color/home_text_primary"
+                android:textSize="32sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="9dp"
+                android:background="@drawable/bg_home_pill_active"
+                android:fontFamily="@font/font"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="3dp"
+                android:text="@string/home_studio_badge"
+                android:textColor="@color/white"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/textSplashTagline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="@font/font"
+            android:text="@string/splash_tagline"
+            android:textColor="@color/home_text_secondary"
+            android:textSize="13.5sp" />
+
+    </LinearLayout>
+
+    <!-- Bottom Studio Loader -->
+    <LinearLayout
+        android:id="@+id/splashFooter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginBottom="46dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="54dp">
+
+        <FrameLayout
+            android:id="@+id/splashProgressTrack"
+            android:layout_width="180dp"
+            android:layout_height="5dp"
+            android:background="@drawable/bg_splash_progress_track">
+
+            <View
+                android:id="@+id/splashProgressFill"
+                android:layout_width="8dp"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_home_pill_active" />
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/font"
+            android:letterSpacing="0.04"
+            android:text="@string/splash_loading"
+            android:textColor="@color/home_text_muted"
+            android:textSize="11.5sp" />
+    </LinearLayout>
+
+</FrameLayout>

@@ -22,7 +22,6 @@ import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.widget.Toolbar;
-import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -37,6 +36,7 @@ import com.namelox.photo.editor.model.FolderItem;
 import com.namelox.photo.editor.model.FolderListContent;
 import com.namelox.photo.editor.model.ImageItem;
 import com.namelox.photo.editor.model.ImageListContent;
+import com.namelox.photo.editor.utils.HomeAnimUtils;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -69,18 +69,25 @@ public class PickerActivity extends PolishBaseActivity implements OnImageListene
         setContentView(R.layout.activity_picker);
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
-        getSupportActionBar().setTitle(null);
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        getSupportActionBar().setHomeButtonEnabled(true);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle(null);
+            getSupportActionBar().setDisplayHomeAsUpEnabled(false);
+        }
         Intent o = getIntent();
         SelectorSettings.mMaxImageNumber = o.getIntExtra(SelectorSettings.SELECTOR_MAX_IMAGE_NUMBER, SelectorSettings.mMaxImageNumber);
         SelectorSettings.mMinImageSize = o.getIntExtra(SelectorSettings.SELECTOR_MIN_IMAGE_SIZE, SelectorSettings.mMinImageSize);
+        TextView textPickerHint = findViewById(R.id.textPickerHint);
+        textPickerHint.setText(SelectorSettings.mMaxImageNumber > 1 ? R.string.picker_hint_collage : R.string.picker_hint_single);
         aSlideDown = AnimationUtils.loadAnimation(getApplicationContext(), R.anim.slide_down);
         aSlideUp = AnimationUtils.loadAnimation(getApplicationContext(), R.anim.slide_up);
         ImageListContent.SELECTED_IMAGES.clear();
         StrictMode.setVmPolicy(new StrictMode.VmPolicy.Builder().build());
-        rlFolder =  findViewById(R.id.rlFolder);
-        mButtonConfirm =  findViewById(R.id.tvDone);
+        rlFolder = findViewById(R.id.rlFolder);
+        mButtonConfirm = findViewById(R.id.tvDone);
+        View btnPickerBack = findViewById(R.id.btnPickerBack);
+        HomeAnimUtils.attachSpringTouch(btnPickerBack);
+        HomeAnimUtils.attachSpringTouch(mButtonConfirm);
+        btnPickerBack.setOnClickListener(v -> onBack.handleOnBackPressed());
         mButtonConfirm.setOnClickListener(v -> {
             Intent data = new Intent();
             data.putStringArrayListExtra(SelectorSettings.SELECTOR_RESULTS, ImageListContent.SELECTED_IMAGES);
@@ -89,16 +96,16 @@ public class PickerActivity extends PolishBaseActivity implements OnImageListene
         });
         RecyclerView rvFolder = findViewById(R.id.rvFolder);
         rvFolder.setLayoutManager(new LinearLayoutManager(this));
-        rvFolder.addItemDecoration(new DividerItemDecoration(this, 1));
         rvFolder.setAdapter(new FolderAdapter(this, FolderListContent.FOLDERS, this));
         recyclerView = findViewById(R.id.image_recycerview);
-        recyclerView.setLayoutManager(new GridLayoutManager(this, 4));
+        recyclerView.setLayoutManager(new GridLayoutManager(this, 3));
         recyclerView.setAdapter(new ImageAdapter(this, ImageListContent.IMAGES, this));
         mFolderSelectButton = findViewById(R.id.selector_image_folder_button);
+        HomeAnimUtils.attachSpringTouch(mFolderSelectButton);
         mFolderSelectButton.setText(R.string.selector_folder_all);
         this.mFolderSelectButton.setOnClickListener(view -> {
-            if (rlFolder.getVisibility() == View.VISIBLE){
-                rlFolder.setVisibility(View.VISIBLE);
+            if (rlFolder.getVisibility() == View.VISIBLE) {
+                slideDown(rlFolder);
             } else {
                 slideUp(rlFolder);
             }

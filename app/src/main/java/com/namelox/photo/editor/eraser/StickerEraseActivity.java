@@ -34,6 +34,7 @@ import com.namelox.photo.editor.eraser.eraser.MultiTouchListener;
 import com.namelox.photo.editor.layout.MotionLayout;
 import com.namelox.photo.editor.support.Constants;
 import com.namelox.photo.editor.support.MyExceptionHandlerPix;
+import com.namelox.photo.editor.utils.HomeAnimUtils;
 
 
 public class StickerEraseActivity extends PolishBaseActivity implements OnClickListener {
@@ -132,6 +133,14 @@ public class StickerEraseActivity extends PolishBaseActivity implements OnClickL
         this.relativeLayoutRestore.setOnClickListener(this);
         this.inside_cut_lay.setOnClickListener(this);
         this.outside_cut_lay.setOnClickListener(this);
+        HomeAnimUtils.attachSpringTouch(this.back_btn);
+        HomeAnimUtils.attachSpringTouch(this.save_btn);
+        HomeAnimUtils.attachSpringTouch(this.relativeLayoutAuto);
+        HomeAnimUtils.attachSpringTouch(this.relativeLayoutExtract);
+        HomeAnimUtils.attachSpringTouch(this.relativeLayoutEraser);
+        HomeAnimUtils.attachSpringTouch(this.relativeLayoutBackground);
+        HomeAnimUtils.attachSpringTouch(this.relativeLayoutRestore);
+        HomeAnimUtils.attachSpringTouch(this.relativeLayoutZoom);
         this.seekBarBrushOffset =  findViewById(R.id.seekBarBrushOffset);
         this.seekBarOffset = findViewById(R.id.seekBarOffset);
         this.seekBarExtractOffset = findViewById(R.id.seekBarExtractOffset);
@@ -616,6 +625,7 @@ public class StickerEraseActivity extends PolishBaseActivity implements OnClickL
 
     @SuppressLint({"WrongConstant"})
     public void setSelected(int i) {
+        updateToolSelectionVisuals(i);
         if (i == R.id.relativeLayoutEraser) {
             this.seekBarBrushOffset.setProgress(this.dv.getOffset() + 150);
             this.linearLayoutEraser.setVisibility(View.VISIBLE);
@@ -644,6 +654,31 @@ public class StickerEraseActivity extends PolishBaseActivity implements OnClickL
             this.linearLayoutEraser.setVisibility(View.GONE);
             this.linearLayoutAuto.setVisibility(View.GONE);
             this.lay_lasso_cut.setVisibility(View.GONE);
+        }
+    }
+
+    private void updateToolSelectionVisuals(int selectedId) {
+        int[] toolIds = {
+                R.id.relativeLayoutAuto,
+                R.id.relativeLayoutExtract,
+                R.id.relativeLayoutEraser,
+                R.id.relativeLayoutRestore,
+                R.id.relativeLayoutZoom
+        };
+        int[] wrapIds = {
+                R.id.wrapAuto,
+                R.id.wrapExtract,
+                R.id.wrapEraser,
+                R.id.wrapRestore,
+                R.id.wrapZoom
+        };
+        for (int idx = 0; idx < toolIds.length; idx++) {
+            View wrap = findViewById(wrapIds[idx]);
+            if (wrap != null) {
+                wrap.setBackgroundResource(toolIds[idx] == selectedId
+                        ? R.drawable.bg_home_pill_active
+                        : R.drawable.bg_home_tool_icon);
+            }
         }
     }
 

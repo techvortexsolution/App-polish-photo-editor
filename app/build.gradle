@@ -8,13 +8,21 @@ android {
     namespace 'com.namelox.photo.editor'
     compileSdk 34
     defaultConfig {
-        applicationId "com.namelox.photo.editor"
+        applicationId "com.vortex.pixora.photoeditor"
         minSdk 21
         targetSdk 34
         versionCode 1
         versionName "1.0"
         multiDexEnabled true
         useLibrary 'org.apache.http.legacy'
+
+        // Ship only production ABIs. arm64-v8a is fully 16 KB-aligned; armeabi-v7a
+        // is 32-bit and exempt from the 16 KB page-size rule. x86/x86_64 (emulator
+        // ABIs) are dropped because the abandoned tensorflow-android:1.5.0 has no
+        // 16 KB-aligned x86_64 build.
+        ndk {
+            abiFilters 'arm64-v8a', 'armeabi-v7a'
+        }
     }
 
 
@@ -31,6 +39,13 @@ android {
     lintOptions {
         checkReleaseBuilds false
         abortOnError false
+    }
+    // Store native libraries uncompressed so AGP 8.5.1+ zip-aligns them to
+    // 16 KB inside the APK/AAB (required for 16 KB page-size devices).
+    packaging {
+        jniLibs {
+            useLegacyPackaging false
+        }
     }
 }
 
@@ -61,24 +76,17 @@ dependencies {
     implementation 'com.github.ConsultantPlus-Mobile:KeyboardHeightProvider:v1.0.0'
     implementation group: 'org.tensorflow', name: 'tensorflow-android', version: '1.5.0'
     implementation 'io.reactivex:rxandroid:1.2.1'
-    implementation 'com.facebook.fresco:fresco:3.0.0'
+    implementation 'com.facebook.fresco:fresco:3.4.0'
     /*---------------------------For Firebase----------------------------------*/
     implementation 'com.google.firebase:firebase-analytics:21.5.0'
 
-    /*---------------------------For Admob----------------------------------*/
-    implementation 'com.google.android.gms:play-services-ads:22.6.0'
-    implementation 'com.google.ads.mediation:facebook:6.16.0.0'
-    implementation 'com.google.android.ads:mediation-test-suite:3.0.0'
     implementation 'com.onesignal:OneSignal:4.8.7'
-
-    // GDPR Library
-    implementation 'com.google.android.ads.consent:consent-library:1.0.8'
 
     //Shared Preference Alt
     implementation "androidx.preference:preference:1.2.1"
 
     // implementation 'com.cepheuen.elegant-number-button:lib:1.0.2'
-    implementation 'org.wysaid:gpuimage-plus:3.0.0'
+    implementation 'org.wysaid:gpuimage-plus:3.1.0-16k-min'
    /////  implementation 'com.github.flipzeus:flipzeus:0.0.1'
    /////   implementation 'com.steelkiwi:cropiwa:1.0.3'
   /////  implementation 'com.isseiaoki:simplecropview:1.1.6'

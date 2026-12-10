@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/toolCardRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="4dp"
+    android:background="@drawable/bg_home_glass_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingHorizontal="4dp"
+    android:paddingVertical="12dp">
+
+    <FrameLayout
+        android:id="@+id/toolIconWrap"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        android:background="@drawable/bg_home_tool_icon">
+
+        <ImageView
+            android:id="@+id/imageToolIcon"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_filter"
+            app:tint="@color/white" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/textToolName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="7dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/font"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="Filters"
+        android:textColor="@color/home_text_primary"
+        android:textSize="11.5sp" />
+
+</LinearLayout>

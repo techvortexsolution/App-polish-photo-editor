@@ -20,6 +20,7 @@ import com.namelox.photo.editor.constants.SelectorSettings;
 import com.namelox.photo.editor.listener.OnImageListener;
 import com.namelox.photo.editor.model.ImageItem;
 import com.namelox.photo.editor.model.ImageListContent;
+import com.namelox.photo.editor.utils.HomeAnimUtils;
 
 import java.io.File;
 import java.util.List;
@@ -49,26 +50,32 @@ public class ImageAdapter extends RecyclerView.Adapter<ImageAdapter.ViewHolder> 
         } else {
             newURI = getUriByResId(R.drawable.image_show);
         }
-        Glide.with(this.ctx).load(newURI).apply((BaseRequestOptions<?>) ((RequestOptions) new RequestOptions().centerCrop()).error((int) R.drawable.image_show)).thumbnail(Glide.with(this.ctx).load(Integer.valueOf(R.drawable.image_show))).into(holder.ivItem);
-        if (ImageListContent.isImageSelected(imageItem.path)) {
-            holder.rfItem.setBackgroundColor(ctx.getColor(R.color.mainColor));
-        } else {
-            holder.rfItem.setBackgroundColor(ctx.getColor(R.color.transparent));
-        }
-        holder.rfItem.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                if (ImageListContent.isImageSelected(imageItem.path)) {
-                    ImageListContent.toggleImageSelected(imageItem.path);
-                    ImageAdapter.this.notifyItemChanged(position);
-                } else if (ImageListContent.SELECTED_IMAGES.size() < SelectorSettings.mMaxImageNumber) {
-                    ImageListContent.toggleImageSelected(imageItem.path);
-                    ImageAdapter.this.notifyItemChanged(position);
-                } else {
-                    ImageListContent.bReachMaxNumber = true;
-                }
-                if (ImageAdapter.this.mListener != null) {
-                    ImageAdapter.this.mListener.onImageItem(holder.mItem);
-                }
+        Glide.with(this.ctx)
+                .load(newURI)
+                .apply((BaseRequestOptions<?>) ((RequestOptions) new RequestOptions().centerCrop()).error((int) R.drawable.image_show))
+                .thumbnail(Glide.with(this.ctx).load(Integer.valueOf(R.drawable.image_show)))
+                .into(holder.ivItem);
+
+        boolean selected = ImageListContent.isImageSelected(imageItem.path);
+        holder.viewSelectedOverlay.setVisibility(selected ? View.VISIBLE : View.GONE);
+        holder.badgeSelectedCheck.setVisibility(selected ? View.VISIBLE : View.GONE);
+        holder.ivItem.setScaleX(selected ? 0.94f : 1.0f);
+        holder.ivItem.setScaleY(selected ? 0.94f : 1.0f);
+
+        holder.rfItem.setOnClickListener(v -> {
+            int adapterPos = holder.getAdapterPosition();
+            if (adapterPos == RecyclerView.NO_POSITION) return;
+            if (ImageListContent.isImageSelected(imageItem.path)) {
+                ImageListContent.toggleImageSelected(imageItem.path);
+                notifyItemChanged(adapterPos);
+            } else if (ImageListContent.SELECTED_IMAGES.size() < SelectorSettings.mMaxImageNumber) {
+                ImageListContent.toggleImageSelected(imageItem.path);
+                notifyItemChanged(adapterPos);
+            } else {
+                ImageListContent.bReachMaxNumber = true;
+            }
+            if (ImageAdapter.this.mListener != null) {
+                ImageAdapter.this.mListener.onImageItem(holder.mItem);
             }
         });
     }
@@ -81,11 +88,16 @@ public class ImageAdapter extends RecyclerView.Adapter<ImageAdapter.ViewHolder> 
         public ImageView ivItem;
         public ImageItem mItem;
         public final LinearLayout rfItem;
+        public final View viewSelectedOverlay;
+        public final View badgeSelectedCheck;
 
         public ViewHolder(View view) {
             super(view);
             this.rfItem = view.findViewById(R.id.rfItem);
-            this.ivItem =  view.findViewById(R.id.ivItem);
+            this.ivItem = view.findViewById(R.id.ivItem);
+            this.viewSelectedOverlay = view.findViewById(R.id.viewSelectedOverlay);
+            this.badgeSelectedCheck = view.findViewById(R.id.badgeSelectedCheck);
+            HomeAnimUtils.attachSpringTouch(this.rfItem);
         }
     }
 }

@@ -19,11 +19,10 @@ import com.namelox.photo.editor.R;
 import com.namelox.photo.editor.listener.OnFolderListener;
 import com.namelox.photo.editor.model.FolderItem;
 import com.namelox.photo.editor.model.FolderListContent;
+import com.namelox.photo.editor.utils.HomeAnimUtils;
 
 import java.io.File;
 import java.util.List;
-
-import de.hdodenhof.circleimageview.CircleImageView;
 
 public class FolderAdapter extends RecyclerView.Adapter<FolderAdapter.ViewHolder> {
     Context ctx;
@@ -57,16 +56,21 @@ public class FolderAdapter extends RecyclerView.Adapter<FolderAdapter.ViewHolder
         } else {
             newURI = getUriByResId(R.drawable.iv_loading);
         }
-        Glide.with(this.ctx).load(newURI).apply((BaseRequestOptions<?>) ((RequestOptions) new RequestOptions().centerCrop()).error((int) R.drawable.image_show)).thumbnail(Glide.with(this.ctx).load(Integer.valueOf(R.drawable.iv_loading))).into((ImageView) holder.iCover);
-        holder.mView.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                int previousSelectedIndex = FolderListContent.selectedFolderIndex;
-                FolderListContent.setSelectedFolder(holder.mItem, position);
-                notifyItemChanged(previousSelectedIndex);
-                notifyItemChanged(position);
-                if (mListener != null) {
-                    mListener.onFolderItem(holder.mItem);
-                }
+        Glide.with(this.ctx)
+                .load(newURI)
+                .apply((BaseRequestOptions<?>) ((RequestOptions) new RequestOptions().centerCrop()).error((int) R.drawable.image_show))
+                .thumbnail(Glide.with(this.ctx).load(Integer.valueOf(R.drawable.iv_loading)))
+                .into(holder.iCover);
+
+        holder.mView.setOnClickListener(v -> {
+            int adapterPos = holder.getAdapterPosition();
+            if (adapterPos == RecyclerView.NO_POSITION) return;
+            int previousSelectedIndex = FolderListContent.selectedFolderIndex;
+            FolderListContent.setSelectedFolder(holder.mItem, adapterPos);
+            notifyItemChanged(previousSelectedIndex);
+            notifyItemChanged(adapterPos);
+            if (mListener != null) {
+                mListener.onFolderItem(holder.mItem);
             }
         });
     }
@@ -76,7 +80,7 @@ public class FolderAdapter extends RecyclerView.Adapter<FolderAdapter.ViewHolder
     }
 
     public class ViewHolder extends RecyclerView.ViewHolder {
-        CircleImageView iCover;
+        ImageView iCover;
         ImageView iLine;
         TextView tvName, tvSize;
         FolderItem mItem;
@@ -85,10 +89,11 @@ public class FolderAdapter extends RecyclerView.Adapter<FolderAdapter.ViewHolder
         public ViewHolder(View view) {
             super(view);
             this.mView = view;
-            this.iCover =  view.findViewById(R.id.iCover);
-            this.tvName =  view.findViewById(R.id.tvName);
-            this.tvSize =  view.findViewById(R.id.tvSize);
-            this.iLine =  view.findViewById(R.id.iLine);
+            this.iCover = view.findViewById(R.id.iCover);
+            this.tvName = view.findViewById(R.id.tvName);
+            this.tvSize = view.findViewById(R.id.tvSize);
+            this.iLine = view.findViewById(R.id.iLine);
+            HomeAnimUtils.attachSpringTouch(this.mView);
         }
     }
 }

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/recentCardRoot"
+    android:layout_width="92dp"
+    android:layout_height="112dp"
+    android:layout_marginEnd="10dp"
+    android:clickable="true"
+    android:focusable="true">
+
+    <com.makeramen.roundedimageview.RoundedImageView
+        android:id="@+id/imageRecentThumb"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        app:riv_border_color="#26FFFFFF"
+        app:riv_border_width="1dp"
+        app:riv_corner_radius="16dp" />
+
+    <ImageView
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="6dp"
+        android:background="@drawable/bg_home_circle_btn"
+        android:padding="4dp"
+        android:src="@drawable/ic_sparkle"
+        app:tint="@color/white" />
+
+</FrameLayout>
