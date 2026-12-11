@@ -21,6 +21,7 @@ import com.namelox.photo.editor.constants.Constants;
 import com.namelox.photo.editor.dialog.RateDialog;
 import com.namelox.photo.editor.picker.ImageCaptureManager;
 import com.namelox.photo.editor.preference.Preference;
+import com.namelox.photo.editor.utils.AnalyticsHelper;
 import com.namelox.photo.editor.utils.HomeAnimUtils;
 
 import java.io.File;
@@ -38,6 +39,7 @@ public class PhotoShareActivity extends PolishBaseActivity implements View.OnCli
         setFullScreen();
         setContentView(R.layout.activity_share_photo);
         createImageFile1 = new ImageCaptureManager(this);
+        AnalyticsHelper.logScreen("share");
 
         Bundle extras = getIntent().getExtras();
         String path = extras != null ? extras.getString("path") : null;
@@ -117,6 +119,7 @@ public class PhotoShareActivity extends PolishBaseActivity implements View.OnCli
             intent.setType("image/*");
             intent.putExtra(Intent.EXTRA_STREAM, uri);
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            AnalyticsHelper.logPhotoShared("system_chooser");
             saveAndShareActivity.startActivity(Intent.createChooser(intent, getString(R.string.share_primary_cta)));
         } catch (Exception e) {
             Toast.makeText(this, "Fail to sharing", Toast.LENGTH_SHORT).show();
@@ -174,6 +177,7 @@ public class PhotoShareActivity extends PolishBaseActivity implements View.OnCli
         shareIntent.setType("com.instagram.android".equals(packagestr) ? "image/jpeg" : "image/*");
         shareIntent.setPackage(packagestr);
         try {
+            AnalyticsHelper.logPhotoShared(packagestr);
             startActivity(shareIntent);
         } catch (ActivityNotFoundException e) {
             Toast.makeText(this, R.string.share_app_not_installed, Toast.LENGTH_SHORT).show();

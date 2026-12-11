@@ -34,6 +34,7 @@ import com.namelox.photo.editor.eraser.eraser.MultiTouchListener;
 import com.namelox.photo.editor.layout.MotionLayout;
 import com.namelox.photo.editor.support.Constants;
 import com.namelox.photo.editor.support.MyExceptionHandlerPix;
+import com.namelox.photo.editor.utils.AnalyticsHelper;
 import com.namelox.photo.editor.utils.HomeAnimUtils;
 
 
@@ -68,6 +69,7 @@ public class StickerEraseActivity extends PolishBaseActivity implements OnClickL
         requestWindowFeature(1);
         getWindow().setFlags(1024, 1024);
         setContentView(R.layout.activity_polish_eraser);
+        AnalyticsHelper.logScreen("cutout_eraser");
         Thread.setDefaultUncaughtExceptionHandler(new MyExceptionHandlerPix(StickerEraseActivity.this));
         openFrom = getIntent().getStringExtra(Constants.KEY_OPEN_FROM);
 

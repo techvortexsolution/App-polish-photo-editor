@@ -55,4 +55,11 @@
         <item>#e3484d</item>
         <item>#f52f37</item>
     </array>
+
+    <string-array name="local_reminder_messages">
+        <item>Turn your favorite photo into glowing art with Neon Spiral &amp; Drip effects.</item>
+        <item>Create a crisp multi-photo grid in seconds with Pixora Collage Studio.</item>
+        <item>Try DSLR Blur and HSL Color tuning to make your portraits stand out.</item>
+        <item>Add Angel Wings, Color Splash, or custom text to today\'s best shot.</item>
+    </string-array>
 </resources>

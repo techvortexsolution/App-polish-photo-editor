@@ -17,11 +17,15 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.SwitchCompat;
 
 import com.bumptech.glide.Glide;
 import com.namelox.photo.editor.R;
 import com.namelox.photo.editor.dialog.RateDialog;
+import com.namelox.photo.editor.preference.Preference;
+import com.namelox.photo.editor.utils.AnalyticsHelper;
 import com.namelox.photo.editor.utils.HomeAnimUtils;
+import com.namelox.photo.editor.utils.LocalNotificationScheduler;
 
 import java.io.File;
 import java.util.concurrent.ExecutorService;
@@ -56,7 +60,20 @@ public class PolishSettingsActivity extends AppCompatActivity {
         this.relativeLayoutApps = findViewById(R.id.linearLayoutApps);
         this.linearLayoutClearCache = findViewById(R.id.linearLayoutClearCache);
         this.textCacheSubtitle = findViewById(R.id.textCacheSubtitle);
+        SwitchCompat switchReminders = findViewById(R.id.switchDailyReminders);
+        switchReminders.setChecked(Preference.isLocalReminderEnabled(this));
+        switchReminders.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            Preference.setLocalReminderEnabled(this, isChecked);
+            if (isChecked) {
+                LocalNotificationScheduler.scheduleDailyReminder(this);
+            } else {
+                LocalNotificationScheduler.cancelDailyReminder(this);
+            }
+            AnalyticsHelper.logNotificationEvent("local_toggle", isChecked ? "enabled" : "disabled");
+        });
+        findViewById(R.id.linearLayoutReminders).setOnClickListener(v -> switchReminders.toggle());
 
+        AnalyticsHelper.logScreen("settings");
         populateVersionInfo();
         attachAnimations();
         refreshCacheSize();
@@ -134,6 +151,7 @@ public class PolishSettingsActivity extends AppCompatActivity {
         HomeAnimUtils.attachSpringTouch(this.relativeLayoutShare);
         HomeAnimUtils.attachSpringTouch(this.relativeLayoutFeedBack);
         HomeAnimUtils.attachSpringTouch(this.linearLayoutClearCache);
+        HomeAnimUtils.attachSpringTouch(findViewById(R.id.linearLayoutReminders));
         HomeAnimUtils.attachSpringTouch(this.relativeLayoutApps);
         HomeAnimUtils.attachSpringTouch(this.relativeLayoutPrivacy);
 

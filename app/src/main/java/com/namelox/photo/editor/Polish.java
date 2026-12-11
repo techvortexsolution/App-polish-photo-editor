@@ -6,6 +6,8 @@ import android.os.Build;
 import android.os.StrictMode;
 
 import com.google.firebase.messaging.FirebaseMessaging;
+import com.namelox.photo.editor.utils.AnalyticsHelper;
+import com.namelox.photo.editor.utils.LocalNotificationScheduler;
 import com.onesignal.OneSignal;
 
 
@@ -15,6 +17,8 @@ public class Polish extends Application {
     public void onCreate() {
         super.onCreate();
         queShot = this;
+        AnalyticsHelper.init(this);
+        LocalNotificationScheduler.createChannel(this);
         FirebaseMessaging.getInstance().subscribeToTopic("all");
         OneSignal.setLogLevel(OneSignal.LOG_LEVEL.VERBOSE, OneSignal.LOG_LEVEL.NONE);
         OneSignal.initWithContext(this);

@@ -46,4 +46,24 @@ public class Preference {
     public static int getCounter(Context context) {
         return context.getSharedPreferences(QUSHOT, 0).getInt("counter", 1);
     }
+
+    public static boolean isLocalReminderEnabled(Context context) {
+        return context.getSharedPreferences(QUSHOT, 0).getBoolean("local_reminder_enabled", true);
+    }
+
+    public static void setLocalReminderEnabled(Context context, boolean enabled) {
+        context.getSharedPreferences(QUSHOT, 0).edit()
+                .putBoolean("local_reminder_enabled", enabled)
+                .apply();
+    }
+
+    public static boolean hasAskedNotificationPermission(Context context) {
+        return context.getSharedPreferences(QUSHOT, 0).getBoolean("asked_notif_perm", false);
+    }
+
+    public static void setAskedNotificationPermission(Context context, boolean asked) {
+        context.getSharedPreferences(QUSHOT, 0).edit()
+                .putBoolean("asked_notif_perm", asked)
+                .apply();
+    }
 }

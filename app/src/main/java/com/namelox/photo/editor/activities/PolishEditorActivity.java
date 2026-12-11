@@ -33,6 +33,8 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
+
+import com.namelox.photo.editor.utils.AnalyticsHelper;
 import androidx.constraintlayout.widget.ConstraintSet;
 import androidx.constraintlayout.widget.Guideline;
 import androidx.core.content.ContextCompat;
@@ -344,6 +346,7 @@ public class PolishEditorActivity extends PolishBaseActivity implements OnPolish
         onClickListener();
         setView();
         setBottomToolbar(false);
+        AnalyticsHelper.logScreen("editor");
 
     }
 
@@ -1569,6 +1572,9 @@ public class PolishEditorActivity extends PolishBaseActivity implements OnPolish
 
     public void onQuShotToolSelected(Module module) {
         this.moduleToolsId = module;
+        if (module != null) {
+            AnalyticsHelper.logToolSelected("editor", module.name().toLowerCase());
+        }
         switch (module) {
             case TEXT:
                 setGoneSave();
@@ -2932,6 +2938,7 @@ public class PolishEditorActivity extends PolishBaseActivity implements OnPolish
                 Toast.makeText(PolishEditorActivity.this.getApplicationContext(), "Oop! Something went wrong", Toast.LENGTH_LONG).show();
                 return;
             }
+            AnalyticsHelper.logPhotoSaved("editor");
             Intent i = new Intent(PolishEditorActivity.this, PhotoShareActivity.class);
             i.putExtra("path", string);
             PolishEditorActivity.this.startActivity(i);

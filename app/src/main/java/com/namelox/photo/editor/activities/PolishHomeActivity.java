@@ -20,6 +20,9 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.app.ActivityCompat;
@@ -45,13 +48,17 @@ import com.namelox.photo.editor.adapters.HomeToolAdapter;
 import com.namelox.photo.editor.constants.Constants;
 import com.namelox.photo.editor.constants.SelectorSettings;
 import com.namelox.photo.editor.dialog.DetailsDialog;
+import com.namelox.photo.editor.dialog.HomeExitDialog;
 import com.namelox.photo.editor.dialog.RateDialog;
 import com.namelox.photo.editor.model.HomeFeatureItem;
 import com.namelox.photo.editor.module.Module;
 import com.namelox.photo.editor.picker.ImageCaptureManager;
 import com.namelox.photo.editor.preference.Preference;
 import com.namelox.photo.editor.utils.AdsUtils;
+import com.namelox.photo.editor.utils.AnalyticsHelper;
 import com.namelox.photo.editor.utils.HomeAnimUtils;
+import com.namelox.photo.editor.utils.InAppUpdateHelper;
+import com.namelox.photo.editor.utils.LocalNotificationScheduler;
 
 import java.io.File;
 import java.io.IOException;
@@ -93,6 +100,15 @@ public class PolishHomeActivity extends PolishBaseActivity {
     private ObjectAnimator topOrbAnimator;
     private ObjectAnimator bottomOrbAnimator;
     private boolean hasPlayedEntrance = false;
+    private InAppUpdateHelper inAppUpdateHelper;
+
+    private final ActivityResultLauncher<String> notificationPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
+                AnalyticsHelper.logNotificationEvent("permission", isGranted ? "granted" : "denied");
+                if (isGranted) {
+                    LocalNotificationScheduler.scheduleDailyReminder(this);
+                }
+            });
 
     private final Runnable spotlightAutoScrollRunnable = new Runnable() {
         @Override
@@ -129,6 +145,30 @@ public class PolishHomeActivity extends PolishBaseActivity {
         setupProToolsGrid();
         setupRecentPhotosSection();
         startAmbientAndEntranceAnimations();
+        setupNotificationsAndUpdate();
+        AnalyticsHelper.logScreen("home");
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                new HomeExitDialog(PolishHomeActivity.this).show();
+            }
+        });
+    }
+
+    private void setupNotificationsAndUpdate() {
+        inAppUpdateHelper = new InAppUpdateHelper(this, findViewById(android.R.id.content));
+        inAppUpdateHelper.checkForUpdate();
+
+        if (Preference.isLocalReminderEnabled(this)) {
+            if (LocalNotificationScheduler.canPostNotifications(this)) {
+                LocalNotificationScheduler.scheduleDailyReminder(this);
+            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                    && !Preference.hasAskedNotificationPermission(this)) {
+                Preference.setAskedNotificationPermission(this, true);
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+            }
+        }
     }
 
     private void setupHeaderAndBento() {
@@ -461,6 +501,7 @@ public class PolishHomeActivity extends PolishBaseActivity {
     }
 
     private void launchPhotoPickerForTool(@Nullable Module targetModule) {
+        AnalyticsHelper.logToolSelected("home", targetModule != null ? targetModule.name().toLowerCase() : "editor");
         requestImageReadPermission(() -> {
             home = HomeTools.EDITOR;
             pendingInitialModule = targetModule;
@@ -474,6 +515,7 @@ public class PolishHomeActivity extends PolishBaseActivity {
     }
 
     private void goToCollage() {
+        AnalyticsHelper.logToolSelected("home", "collage");
         requestImageReadPermission(() -> {
             home = HomeTools.COLLAGE;
             pendingInitialModule = null;
@@ -487,6 +529,7 @@ public class PolishHomeActivity extends PolishBaseActivity {
     }
 
     private void launchCamera() {
+        AnalyticsHelper.logToolSelected("home", "camera");
         String[] arrPermissionsCamera = Build.VERSION.SDK_INT >= 29
                 ? new String[]{Manifest.permission.CAMERA}
                 : new String[]{Manifest.permission.CAMERA, Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
@@ -599,6 +642,10 @@ public class PolishHomeActivity extends PolishBaseActivity {
         mainHandler.removeCallbacks(spotlightAutoScrollRunnable);
         mainHandler.postDelayed(spotlightAutoScrollRunnable, SPOTLIGHT_AUTO_SCROLL_MS);
 
+        if (inAppUpdateHelper != null) {
+            inAppUpdateHelper.onResume();
+        }
+
         if (AdsUtils.isNetworkAvailabel(getApplicationContext())) {
             if (!Preference.isRated(getApplicationContext()) && Preference.getCounter(getApplicationContext()) % 6 == 0) {
                 new RateDialog(this, false).show();
@@ -624,16 +671,11 @@ public class PolishHomeActivity extends PolishBaseActivity {
     @Override
     public void onDestroy() {
         mainHandler.removeCallbacksAndMessages(null);
+        if (inAppUpdateHelper != null) inAppUpdateHelper.onDestroy();
         if (topOrbAnimator != null) topOrbAnimator.cancel();
         if (bottomOrbAnimator != null) bottomOrbAnimator.cancel();
         recentLoaderExecutor.shutdownNow();
         super.onDestroy();
-    }
-
-    @Override
-    public void onBackPressed() {
-        super.onBackPressed();
-        finish();
     }
 
     public static Context getAppContext() {

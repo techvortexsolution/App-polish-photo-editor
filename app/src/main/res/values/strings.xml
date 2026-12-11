@@ -160,4 +160,20 @@
     <string name="dialog_discard_action">Discard Changes</string>
     <string name="dialog_keep_editing">Keep Editing</string>
 
+    <!-- Notifications, In-App Update & Home Exit Dialog -->
+    <string name="notif_channel_reminders">Creative Reminders</string>
+    <string name="notif_channel_reminders_desc">Daily creative prompts and editing tips</string>
+    <string name="notif_channel_push">Updates &amp; Effects</string>
+    <string name="notif_channel_push_desc">New filters, effects, and feature announcements</string>
+    <string name="notif_default_body">Create something stunning today with Neon, Drip Art &amp; Filters.</string>
+    <string name="settings_reminders_title">Daily Reminders</string>
+    <string name="settings_reminders_subtitle">Get gentle creative photo prompts</string>
+    <string name="update_downloaded_prompt">An update is ready to install.</string>
+    <string name="update_restart_action">Restart</string>
+    <string name="home_exit_title">Leave Pixora?</string>
+    <string name="home_exit_subtitle">Your filters, collages, and effects are always ready when you return.</string>
+    <string name="home_exit_stay">Stay &amp; Edit</string>
+    <string name="home_exit_leave">Exit App</string>
+    <string name="home_exit_rate">Enjoying Pixora? Rate us 5 stars</string>
+
 </resources>

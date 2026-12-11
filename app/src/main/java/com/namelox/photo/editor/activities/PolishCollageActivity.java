@@ -33,6 +33,8 @@ import android.view.animation.Animation;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
+
+import com.namelox.photo.editor.utils.AnalyticsHelper;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
@@ -204,6 +206,7 @@ public class PolishCollageActivity extends PolishBaseActivity implements GridToo
         super.onCreate(bundle);
         setFullScreen();
         setContentView(R.layout.activity_polish_collage);
+        AnalyticsHelper.logScreen("collage");
         if (Build.VERSION.SDK_INT < 30) {
             getWindow().setSoftInputMode(72);
         }
@@ -1496,6 +1499,7 @@ public class PolishCollageActivity extends PolishBaseActivity implements GridToo
 
         public void onPostExecute(String str) {
             PolishCollageActivity.this.setLoading(false);
+            AnalyticsHelper.logPhotoSaved("collage");
             Intent intent = new Intent(PolishCollageActivity.this, PhotoShareActivity.class);
             intent.putExtra("path", str);
             PolishCollageActivity.this.startActivity(intent);
